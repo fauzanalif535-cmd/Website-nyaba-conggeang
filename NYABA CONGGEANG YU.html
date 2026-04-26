@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyaba Conggeang — Smart Tourism</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+:root{
+  --g1:#0d4a1f;--g2:#1a7a35;--acc:#5fcf7e;
+  --bg:#f3f8f4;--card:#fff;--txt:#0d1f12;--sub:#4a6652;--border:#d0e4d5;
+  --nav-h:56px
+}
+body{background:var(--bg);min-height:100vh}
+.page{display:none;min-height:100vh;background:var(--bg)}
+.page.active{display:block}
+
+/* ===== AUTH ===== */
+.auth-wrap{display:flex;min-height:100vh}
+.auth-left{
+  flex:1.2;
+  background:linear-gradient(160deg,#071f0d 0%,#0d4a1f 45%,#1a7a35 100%);
+  padding:60px 48px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  color:#fff;position:relative;overflow:hidden
+}
+.auth-left::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none
+}
+.auth-left::after{
+  content:'';position:absolute;
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(95,207,126,0.07) 0%,transparent 70%);
+  bottom:-80px;right:-80px;pointer-events:none
+}
+.auth-brand-mark{
+  position:relative;z-index:1;margin-bottom:28px;
+  width:96px;height:96px;
+  background:rgba(255,255,255,0.08);
+  border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:28px;
+  display:flex;align-items:center;justify-content:center;
+  animation:logoFloat 4s ease-in-out infinite
+}
+.auth-brand-mark svg{width:52px;height:52px;opacity:.9}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.auth-tagline{position:relative;z-index:1;text-align:center}
+.auth-tagline-label{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);font-weight:500;margin-bottom:10px;display:block
+}
+.auth-tagline h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.2;
+  color:#fff;margin-bottom:10px
+}
+.auth-tagline p{
+  font-size:13px;color:rgba(255,255,255,0.5);
+  font-weight:300;line-height:1.7;max-width:240px;margin:0 auto
+}
+.auth-divider{
+  width:40px;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(95,207,126,0.55),transparent);
+  margin:16px auto
+}
+.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:40px;background:#fff}
+.auth-card{width:100%;max-width:360px}
+.auth-card h2{font-size:22px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.auth-card>p{font-size:14px;color:var(--sub);margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{font-size:11px;font-weight:600;color:var(--sub);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.field input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;color:var(--txt);outline:none;transition:border .2s;background:#fafafa;font-family:'Plus Jakarta Sans',sans-serif}
+.field input:focus{border-color:var(--g2);background:#fff}
+.btn-primary{width:100%;padding:13px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;margin-bottom:10px;display:block;text-align:center;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{width:100%;padding:12px;background:transparent;color:var(--g2);border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;display:block;text-align:center;text-decoration:none;margin-bottom:10px;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-ghost:hover{background:var(--bg)}
+.forgot-link{text-align:center;margin-top:8px}
+.forgot-link a{font-size:13px;color:var(--g2);text-decoration:none;font-weight:500;cursor:pointer}
+.forgot-link a:hover{text-decoration:underline}
+/* error field */
+.field-error{font-size:11px;color:#c62828;margin-top:4px;display:none}
+.field input.invalid{border-color:#c62828;background:#fff8f8}
+
+/* ===== NAV ===== */
+.app-nav{
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  padding:0 20px;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  color:#fff;
+  position:sticky;top:0;z-index:50
+}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-brand-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center
+}
+.nav-brand-icon svg{width:18px;height:18px;opacity:.9}
+.nav-brand-text .brand{display:block;font-size:15px;font-weight:700;letter-spacing:.4px;line-height:1.2}
+.nav-brand-text .subt{display:block;font-size:10px;opacity:0.55;font-weight:400}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-user{font-size:11px;opacity:.85;padding:5px 10px;background:rgba(255,255,255,.12);border-radius:20px;font-weight:500;display:flex;align-items:center;gap:5px}
+.nav-avatar{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;text-transform:uppercase}
+.btn-contact-nav{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:6px 11px;border-radius:20px;font-size:11px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:5px;font-weight:500
+}
+.btn-contact-nav:hover{background:rgba(255,255,255,.25)}
+.btn-out{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:500
+}
+.btn-out:hover{background:rgba(255,255,255,.2)}
+
+/* ===== STEPS ===== */
+.steps{
+  display:flex;align-items:center;
+  padding:12px 20px;
+  background:#fff;border-bottom:1px solid var(--border);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none
+}
+.steps::-webkit-scrollbar{display:none}
+.step{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.step-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.step.done .step-dot{background:var(--g2);color:#fff}
+.step.active .step-dot{background:var(--g1);color:#fff;box-shadow:0 0 0 4px rgba(13,74,31,.15)}
+.step.todo .step-dot{background:var(--bg);color:var(--sub);border:1.5px solid var(--border)}
+.step-label{font-size:9px;font-weight:500;color:var(--sub);white-space:nowrap}
+.step.active .step-label{color:var(--g1);font-weight:700}
+.step.done .step-label{color:var(--g2)}
+.step-line{height:1.5px;width:24px;background:var(--border);margin:0 4px;flex-shrink:0}
+.step-line.done{background:var(--g2)}
+
+/* ===== PAGE BODY ===== */
+.page-body{padding:18px 20px;max-width:860px;margin:0 auto}
+.section-title{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:14px}
+
+/* ===== WISATA GRID ===== */
+.wisata-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wisata-card{
+  background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;
+  border:2px solid transparent;transition:all .22s;
+  box-shadow:0 2px 8px rgba(0,0,0,.06)
+}
+.wisata-card:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.wisata-card.selected{border-color:var(--g2);box-shadow:0 0 0 4px rgba(26,122,53,.12)}
+.wisata-img{height:96px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wisata-badge{position:absolute;top:7px;right:7px;background:rgba(255,255,255,.92);font-size:9px;font-weight:700;color:var(--g1);padding:3px 8px;border-radius:10px}
+.wisata-check{
+  width:20px;height:20px;border-radius:50%;background:var(--g2);color:#fff;
+  display:none;align-items:center;justify-content:center;font-size:10px;
+  position:absolute;top:7px;left:7px
+}
+.wisata-card.selected .wisata-check{display:flex}
+.wisata-info{padding:10px 12px}
+.wisata-info h4{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.wisata-info p{font-size:11px;color:var(--sub);margin-bottom:4px}
+.wisata-price{font-size:12px;font-weight:700;color:var(--g2)}
+
+/* ===== BOOKING ===== */
+.booking-card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.booking-card h4{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.booking-card h4 span.badge-num{width:22px;height:22px;background:var(--g1);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+
+/* ===== CALENDAR ===== */
+.calendar-wrap{background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--border)}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-header h5{font-size:14px;font-weight:700;color:var(--txt)}
+.cal-nav{background:none;border:1.5px solid var(--border);border-radius:8px;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.cal-nav:hover{border-color:var(--g2);color:var(--g1)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-name{font-size:10px;font-weight:700;color:var(--sub);text-align:center;padding:4px 0;text-transform:uppercase}
+.cal-day{
+  aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;cursor:pointer;color:var(--txt);
+  transition:all .18s;border:1.5px solid transparent
+}
+.cal-day:hover:not(.empty):not(.past){background:#e8f5e9;border-color:var(--acc);color:var(--g1)}
+.cal-day.empty{cursor:default}
+.cal-day.past{color:#c8d8cc;cursor:not-allowed}
+.cal-day.today{border-color:var(--g2);color:var(--g1);font-weight:700}
+.cal-day.selected{background:var(--g1);color:#fff;border-color:var(--g1);font-weight:700}
+.cal-day.selected:hover{background:var(--g2)}
+.cal-selected-label{margin-top:10px;font-size:12px;color:var(--sub);text-align:center}
+.cal-selected-label strong{color:var(--g1)}
+
+.time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.time-slot{padding:9px 4px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;color:var(--sub);transition:all .2s}
+.time-slot:hover:not(.full){border-color:var(--g2);color:var(--g1)}
+.time-slot.sel{background:var(--g1);color:#fff;border-color:var(--g1)}
+.time-slot.full{opacity:.4;cursor:not-allowed;background:#f0f0f0}
+.ticket-counter{display:flex;align-items:center;gap:14px}
+.tc-btn{width:38px;height:38px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g1);font-weight:700;transition:background .2s;line-height:1}
+.tc-btn:hover{background:var(--bg)}
+.tc-num{font-size:26px;font-weight:700;color:var(--txt);min-width:34px;text-align:center}
+.tc-info{font-size:12px;color:var(--sub);margin-top:3px}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bg)}
+.summary-row:last-child{border-bottom:none;padding-top:10px}
+.summary-row span{font-size:13px;color:var(--sub)}
+.summary-row strong{font-size:13px;color:var(--txt);font-weight:600}
+.summary-row:last-child strong{color:var(--g1);font-size:15px;font-weight:700}
+.summary-empty{font-size:13px;color:var(--sub);text-align:center;padding:10px 0;font-style:italic}
+
+/* ===== PAYMENT ===== */
+.payment-methods{display:grid;gap:12px}
+.pay-group{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.pay-group-header{padding:11px 16px;background:var(--bg);border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:8px;letter-spacing:.3px}
+.pay-group-header .pay-icon{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.pay-options{padding:4px 0}
+.pay-option{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--bg)}
+.pay-option:last-child{border-bottom:none}
+.pay-option:hover{background:#f8fcf9}
+.pay-option.selected{background:#e8f5e9}
+.pay-opt-left{display:flex;align-items:center;gap:12px}
+.pay-opt-logo{width:46px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:.4px;flex-shrink:0}
+.pay-opt-info h5{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:1px}
+.pay-opt-info p{font-size:11px;color:var(--sub)}
+.pay-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.pay-option.selected .pay-radio{border-color:var(--g2);background:var(--g2)}
+.pay-option.selected .pay-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.pay-summary-card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.pay-summary-card h4{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:14px}
+
+/* VA Detail */
+.va-detail{background:var(--bg);border-radius:12px;padding:16px;margin-top:14px;display:none}
+.va-detail.show{display:block}
+.va-bank-logo{font-size:18px;font-weight:900;letter-spacing:1px;margin-bottom:12px;color:var(--g1)}
+.va-number-wrap{background:#fff;border:1.5px dashed var(--border);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.va-number{font-size:17px;font-weight:700;color:var(--g1);letter-spacing:3px}
+.va-copy-btn{background:var(--g2);color:#fff;border:none;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.va-steps{margin-top:12px}
+.va-step{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--sub)}
+.va-step:last-child{border-bottom:none}
+.va-step-num{width:20px;height:20px;background:var(--g1);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.countdown-timer{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:1.5px solid #ffb74d;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.countdown-timer .timer-icon{font-size:20px;flex-shrink:0}
+.countdown-timer .timer-text h5{font-size:12px;font-weight:600;color:#e65100}
+.countdown-timer .timer-text p{font-size:18px;font-weight:700;color:#e65100;letter-spacing:2px}
+
+/* QRIS */
+.qris-display{text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:14px;display:none}
+.qris-display.show{display:block}
+.qris-code-wrap{width:160px;height:160px;background:#fff;border:2px solid var(--border);border-radius:8px;margin:0 auto 12px;padding:10px;display:flex;align-items:center;justify-content:center}
+.qris-note{font-size:11px;color:var(--sub)}
+
+/* ===== TIKET ===== */
+.ticket-paper{background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.ticket-header{background:linear-gradient(135deg,var(--g1),var(--g2));padding:16px 20px;color:#fff;display:flex;align-items:center;gap:12px}
+.ticket-header-icon{
+  width:48px;height:48px;flex-shrink:0;
+  background:rgba(255,255,255,0.12);border-radius:12px;
+  display:flex;align-items:center;justify-content:center
+}
+.ticket-header-icon svg{width:26px;height:26px;opacity:.9}
+.ticket-header-text h3{font-size:16px;font-weight:700;margin-bottom:2px}
+.ticket-header-text p{font-size:11px;opacity:.72}
+.ticket-body{padding:16px 20px}
+.ticket-detail{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px solid var(--bg)}
+.ticket-detail:last-child{border-bottom:none}
+.ticket-detail span{color:var(--sub)}
+.ticket-detail strong{color:var(--txt);font-weight:600}
+.ticket-divider{border:none;border-top:2px dashed var(--border);margin:14px 0}
+.qr-area{display:flex;flex-direction:column;align-items:center;padding:14px;background:var(--bg);border-radius:12px;margin-top:10px}
+.ticket-code{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--g1);margin-top:8px}
+.pay-status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:4px}
+.pay-status-badge.paid{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+/* ===== NAVIGASI ===== */
+.nav-card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--border);margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.nav-info{display:flex;gap:10px;margin-top:12px}
+.nav-chip{flex:1;background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.nav-chip .val{font-size:16px;font-weight:700;color:var(--g1)}
+.nav-chip .lbl{font-size:10px;color:var(--sub);margin-top:2px}
+.step-list{margin-top:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bg)}
+.step-item:last-child{border-bottom:none}
+.step-icon{width:28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;color:var(--g2);font-weight:700;border:1.5px solid var(--border)}
+.step-item p{font-size:13px;color:var(--txt);font-weight:500;line-height:1.5}
+.maps-banner{display:flex;align-items:center;gap:12px;background:#e8f0fe;border:1.5px solid #1a73e8;border-radius:12px;padding:12px 16px;margin-bottom:12px;text-decoration:none}
+.maps-banner-icon{width:34px;height:34px;background:#1a73e8;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.maps-banner div{font-size:13px;color:#1a3c6e;font-weight:500;line-height:1.5}
+
+/* ===== VALIDASI ===== */
+.scan-area{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--border);margin-bottom:12px;text-align:center}
+.scan-frame{width:180px;height:180px;border-radius:14px;border:3px solid var(--g2);margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.scan-line{position:absolute;width:80%;height:2px;background:var(--g2);animation:scan 2s infinite;opacity:.8}
+@keyframes scan{0%{top:20%}50%{top:76%}100%{top:20%}}
+.scan-corner{position:absolute;width:18px;height:18px;border-color:var(--g1);border-style:solid;border-width:0}
+.sc-tl{top:7px;left:7px;border-top-width:3px;border-left-width:3px}
+.sc-tr{top:7px;right:7px;border-top-width:3px;border-right-width:3px}
+.sc-bl{bottom:7px;left:7px;border-bottom-width:3px;border-left-width:3px}
+.sc-br{bottom:7px;right:7px;border-bottom-width:3px;border-right-width:3px}
+.valid-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:24px;font-size:14px;font-weight:700;margin:10px 0}
+.valid-badge.success{background:#e8f5e9;color:#1b5e20}
+.valid-badge.error{background:#fce4ec;color:#b71c1c}
+.manual-input{display:flex;gap:8px;margin-top:12px}
+.manual-input input{flex:1;padding:11px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;outline:none;font-family:'Plus Jakarta Sans',sans-serif}
+.manual-input input:focus{border-color:var(--g2)}
+.manual-input button{padding:11px 16px;background:var(--g2);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ===== PULANG ===== */
+.pulang-card{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--border);margin-bottom:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.finish-icon{width:76px;height:76px;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+.finish-icon svg{width:36px;height:36px;opacity:.92}
+.rating-stars{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.star{font-size:30px;cursor:pointer;color:#d1d5db;transition:all .2s}
+.star.lit{color:#f59e0b}
+
+/* ===== CONTACT PANEL ===== */
+.contact-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.contact-overlay.show{display:flex}
+.contact-panel{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:24px;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.contact-panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.contact-panel-header h3{font-size:17px;font-weight:700;color:var(--txt)}
+.contact-close{width:32px;height:32px;background:var(--bg);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--sub)}
+.contact-options{display:grid;gap:10px}
+.contact-btn{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;border-radius:14px;cursor:pointer;
+  text-decoration:none;transition:background .2s;
+  border:1.5px solid var(--border)
+}
+.contact-btn:hover{background:var(--bg)}
+.contact-btn-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-btn-text h5{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:1px}
+.contact-btn-text p{font-size:12px;color:var(--sub)}
+
+/* ===== INFO BANNER ===== */
+.info-banner{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:1px solid #c8e6c9;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.info-banner-icon{width:32px;height:32px;background:#fff;border-radius:9px;border:1px solid #c8e6c9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-banner div{font-size:12px;color:#2e7d32;line-height:1.6}
+.info-banner strong{display:block;margin-bottom:2px;font-size:13px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:720px){
+  .auth-left{flex:none;width:100%;padding:40px 24px 32px;min-height:auto}
+  .auth-left::after{display:none}
+  .auth-brand-mark{width:72px;height:72px;border-radius:20px;margin-bottom:18px}
+  .auth-brand-mark svg{width:38px;height:38px}
+  .auth-tagline h1{font-size:24px}
+  .auth-right{padding:28px 24px 32px;align-items:flex-start}
+  .auth-wrap{flex-direction:column}
+  .nav-user{display:none}
+  .nav-brand-text .subt{display:none}
+  .step-label{display:none}
+  .step-line{width:16px}
+  .wisata-grid{grid-template-columns:repeat(2,1fr)}
+  .time-slots{grid-template-columns:repeat(3,1fr)}
+  .page-body{padding:14px 14px}
+}
+@media(max-width:400px){
+  .wisata-grid{grid-template-columns:1fr 1fr}
+  .time-slots{grid-template-columns:repeat(2,1fr)}
+}
+
+.wi-bg-1{background:linear-gradient(135deg,#c8e6c9,#a5d6a7)}
+.wi-bg-2{background:linear-gradient(135deg,#b3e5fc,#81d4fa)}
+.wi-bg-3{background:linear-gradient(135deg,#ffe0b2,#ffcc80)}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE: LOGIN ===== -->
+<div class="page active" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand-mark">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 6C26 6 12 14 12 26C12 33.732 18.268 40 26 40C33.732 40 40 33.732 40 26C40 14 26 6 26 6Z" fill="rgba(255,255,255,0.85)"/>
+          <path d="M26 14C26 14 18 20 18 28C18 32.418 21.582 36 26 36C30.418 36 34 32.418 34 28C34 20 26 14 26 14Z" fill="rgba(13,74,31,0.6)"/>
+          <line x1="26" y1="6" x2="26" y2="46" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="auth-tagline">
+        <span class="auth-tagline-label">Smart Tourism</span>
+        <h1>Nyaba<br>Conggeang</h1>
+        <div class="auth-divider"></div>
+        <p>Jelajahi keindahan alam dan budaya Kecamatan Conggeang dengan mudah</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Masuk ke Akun</h2>
+        <p>Masukkan data untuk melanjutkan perjalanan</p>
+        <div class="field">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Nama lengkap Anda" id="inp-name">
+          <div class="field-error" id="err-name">Nama lengkap wajib diisi</div>
+        </div>
+        <div class="field">
+          <label>Email / No. HP</label>
+          <input type="text" placeholder="contoh@email.com" id="inp-email">
+          <div class="field-error" id="err-email">Email / No. HP wajib diisi</div>
+        </div>
+        <div class="field">
+          <label>Kata Sandi</label>
+          <input type="password" placeholder="••••••••" id="inp-pass">
+          <div class="field-error" id="err-pass">Kata sandi wajib diisi</div>
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Masuk</button>
+        <button class="btn-ghost" onclick="goToPage('page-register')">Daftar Akun Baru</button>
+        <div class="forgot-link"><a onclick="goToPage('page-forgot')" style="cursor:pointer">Lupa kata sandi?</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: REGISTER ===== -->
+<div class="page" id="page-register">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand-mark">
+        <svg viewBox="0 0 52 52" fill="none">
+          <path d="M26 6C26 6 12 14 12 26C12 33.732 18.268 40 26 40C33.732 40 40 33.732 40 26C40 14 26 6 26 6Z" fill="rgba(255,255,255,0.85)"/>
+          <path d="M26 14C26 14 18 20 18 28C18 32.418 21.582 36 26 36C30.418 36 34 32.418 34 28C34 20 26 14 26 14Z" fill="rgba(13,74,31,0.6)"/>
+          <line x1="26" y1="6" x2="26" y2="46" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="auth-tagline">
+        <span class="auth-tagline-label">Smart Tourism</span>
+        <h1>Bergabung<br>Sekarang</h1>
+        <div class="auth-divider"></div>
+        <p>Buat akun dan mulai petualanganmu di Conggeang</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Daftar Akun</h2>
+        <p>Isi data diri Anda untuk membuat akun baru</p>
+        <div class="field"><label>Nama Lengkap</label><input type="text" placeholder="Nama lengkap Anda" id="reg-name"></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="contoh@email.com" id="reg-email"></div>
+        <div class="field"><label>No. WhatsApp</label><input type="text" placeholder="08xx-xxxx-xxxx"></div>
+        <div class="field"><label>Kata Sandi</label><input type="password" placeholder="Minimal 8 karakter"></div>
+        <button class="btn-primary" onclick="doRegister()">Buat Akun</button>
+        <button class="btn-ghost" onclick="goToPage('page-login')">Sudah punya akun? Masuk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: LUPA KATA SANDI ===== -->
+<div class="page" id="page-forgot">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand-mark">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 6C26 6 12 14 12 26C12 33.732 18.268 40 26 40C33.732 40 40 33.732 40 26C40 14 26 6 26 6Z" fill="rgba(255,255,255,0.85)"/>
+          <path d="M26 14C26 14 18 20 18 28C18 32.418 21.582 36 26 36C30.418 36 34 32.418 34 28C34 20 26 14 26 14Z" fill="rgba(13,74,31,0.6)"/>
+          <line x1="26" y1="6" x2="26" y2="46" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="auth-tagline">
+        <span class="auth-tagline-label">Smart Tourism</span>
+        <h1>Lupa<br>Kata Sandi?</h1>
+        <div class="auth-divider"></div>
+        <p>Masukkan email Anda dan kami akan bantu memulihkan akses akun</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Pulihkan Akun</h2>
+        <p>Masukkan email yang terdaftar pada akun Anda</p>
+        <div class="field">
+          <label>Email / No. HP</label>
+          <input type="text" placeholder="contoh@email.com" id="forgot-email">
+          <div class="field-error" id="err-forgot-email">Email / No. HP wajib diisi</div>
+        </div>
+        <div id="forgot-success" style="display:none;background:#e8f5e9;border:1.5px solid #a5d6a7;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#1b5e20;line-height:1.6">
+          <strong style="display:block;margin-bottom:4px">&#10003; Berhasil Dikirim!</strong>
+          Link pemulihan kata sandi telah dikirim ke email Anda. Silakan cek kotak masuk (atau folder spam).
+        </div>
+        <button class="btn-primary" onclick="doForgotPassword()">Kirim Link Pemulihan</button>
+        <button class="btn-ghost" onclick="goToPage('page-login')">&#8592; Kembali ke Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEMPLATE NAV (shared inner nav markup) — rendered via JS ===== -->
+
+<!-- ===== PAGE: PILIH WISATA ===== -->
+<div class="page" id="page-wisata">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-wisata">
+        <div class="nav-avatar" id="nav-avatar-wisata"></div>
+        <span id="nav-name-wisata">Wisatawan</span>
+      </div>
+      <button class="btn-contact-nav" onclick="openContact()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Kontak
+      </button>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step active"><div class="step-dot">1</div><span class="step-label">Pilih Wisata</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">2</div><span class="step-label">Booking</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">3</div><span class="step-label">Bayar</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">4</div><span class="step-label">Tiket</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">5</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">6</div><span class="step-label">Validasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <div class="info-banner">
+      <div class="info-banner-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div><strong>Pilih destinasi wisata</strong>Pilih satu destinasi yang ingin Anda kunjungi di Conggeang</div>
+    </div>
+
+    <p class="section-title">Destinasi Wisata Conggeang</p>
+    <div class="wisata-grid">
+
+      <div class="wisata-card" data-price="7000" data-name="Curug Ciputrawangi" onclick="toggleWisata(this)">
+        <div class="wisata-img wi-bg-1">
+          <div class="wisata-check">&#10003;</div>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M8 36L16 20L24 28L32 16L40 36H8Z" fill="rgba(27,94,32,0.35)" stroke="rgba(27,94,32,0.6)" stroke-width="1.5"/>
+            <path d="M22 30 Q24 24 26 30 Q24 36 22 30Z" fill="rgba(100,180,255,0.6)"/>
+            <circle cx="36" cy="12" r="5" fill="rgba(255,193,7,0.7)" stroke="rgba(230,162,0,0.8)" stroke-width="1"/>
+          </svg>
+          <span class="wisata-badge">Alam</span>
+        </div>
+        <div class="wisata-info">
+          <h4>Curug Ciputrawangi</h4>
+          <p>Desa Narimbang — Air terjun alami hutan asri</p>
+          <div class="wisata-price">Rp 7.000 / orang</div>
+        </div>
+      </div>
+
+      <div class="wisata-card" data-price="7000" data-name="Mata Air Sirah Cipelang" onclick="toggleWisata(this)">
+        <div class="wisata-img wi-bg-2">
+          <div class="wisata-check">&#10003;</div>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <ellipse cx="24" cy="30" rx="16" ry="6" fill="rgba(2,136,209,0.25)" stroke="rgba(2,136,209,0.5)" stroke-width="1.5"/>
+            <path d="M24 12 Q28 22 24 30 Q20 22 24 12Z" fill="rgba(2,136,209,0.55)"/>
+            <circle cx="24" cy="30" r="4" fill="rgba(79,195,247,0.6)" stroke="rgba(2,136,209,0.4)" stroke-width="1"/>
+          </svg>
+          <span class="wisata-badge">Alam</span>
+        </div>
+        <div class="wisata-info">
+          <h4>Mata Air Sirah Cipelang</h4>
+          <p>Desa Cipamekar — Kolam mata air jernih</p>
+          <div class="wisata-price">Rp 7.000 / orang</div>
+        </div>
+      </div>
+
+      <div class="wisata-card" data-price="5000" data-name="Pasir Putih Tenjolaut" onclick="toggleWisata(this)">
+        <div class="wisata-img wi-bg-3">
+          <div class="wisata-check">&#10003;</div>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M8 32 Q16 18 24 22 Q32 14 40 26 L40 38 Q24 38 8 38Z" fill="rgba(183,96,0,0.22)" stroke="rgba(183,96,0,0.45)" stroke-width="1.5"/>
+            <circle cx="36" cy="14" r="4" fill="rgba(255,193,7,0.75)"/>
+          </svg>
+          <span class="wisata-badge">Panorama</span>
+        </div>
+        <div class="wisata-info">
+          <h4>Pasir Putih Tenjolaut</h4>
+          <p>Desa Padaasih — Spot foto panorama tebing</p>
+          <div class="wisata-price">Rp 5.000 / orang</div>
+        </div>
+      </div>
+
+      <div class="wisata-card" data-price="20000" data-name="Waterboom OOBOOM" onclick="toggleWisata(this)">
+        <div class="wisata-img wi-bg-2">
+          <div class="wisata-check">&#10003;</div>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <ellipse cx="24" cy="34" rx="16" ry="5" fill="rgba(2,136,209,0.3)" stroke="rgba(2,136,209,0.5)" stroke-width="1.5"/>
+            <path d="M14 20 Q18 14 24 18 Q30 10 34 20 L36 34 L12 34Z" fill="rgba(2,136,209,0.2)" stroke="rgba(2,136,209,0.5)" stroke-width="1.5"/>
+            <path d="M12 28 Q18 24 24 28 Q30 24 36 28" stroke="rgba(255,255,255,0.7)" stroke-width="2" fill="none"/>
+          </svg>
+          <span class="wisata-badge">Keluarga</span>
+        </div>
+        <div class="wisata-info">
+          <h4>Waterboom OOBOOM</h4>
+          <p>Desa Cibeureuyeuh — Taman bermain air</p>
+          <div class="wisata-price">Rp 20.000 / orang</div>
+        </div>
+      </div>
+
+      <div class="wisata-card" data-price="15000" data-name="Pendakian Tampomas via Narimbang" onclick="toggleWisata(this)">
+        <div class="wisata-img" style="background:linear-gradient(135deg,#dcedc8,#aed581)">
+          <div class="wisata-check">&#10003;</div>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M6 38 L18 18 L26 28 L32 14 L42 38Z" fill="rgba(56,142,60,0.3)" stroke="rgba(56,142,60,0.6)" stroke-width="1.5"/>
+            <path d="M26 26 L32 14" stroke="rgba(255,193,7,0.9)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="14" r="3.5" fill="rgba(255,193,7,0.85)"/>
+          </svg>
+          <span class="wisata-badge">Pendakian</span>
+        </div>
+        <div class="wisata-info">
+          <h4>Pendakian Tampomas</h4>
+          <p>Via Narimbang — Simaksi jalur resmi puncak</p>
+          <div class="wisata-price">Rp 15.000 / orang</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:20px">
+      <button class="btn-primary" onclick="goToBooking()">Lanjut Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: BOOKING ===== -->
+<div class="page" id="page-booking">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-booking">
+        <div class="nav-avatar" id="nav-avatar-booking"></div>
+        <span id="nav-name-booking"></span>
+      </div>
+      <button class="btn-contact-nav" onclick="openContact()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Kontak
+      </button>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Pilih Wisata</span></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-dot">2</div><span class="step-label">Booking</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">3</div><span class="step-label">Bayar</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">4</div><span class="step-label">Tiket</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">5</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">6</div><span class="step-label">Validasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <div class="booking-card">
+      <h4><span class="badge-num">1</span> Pilih Tanggal Kunjungan</h4>
+      <div class="calendar-wrap">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="changeMonth(-1)">&#8249;</button>
+          <h5 id="cal-month-label">—</h5>
+          <button class="cal-nav" onclick="changeMonth(1)">&#8250;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-selected-label" id="cal-selected-label">Belum ada tanggal dipilih</div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <h4><span class="badge-num">2</span> Pilih Waktu Kunjungan</h4>
+      <div class="time-slots">
+        <div class="time-slot sel" onclick="selectTime(this)">07.00</div>
+        <div class="time-slot" onclick="selectTime(this)">08.00</div>
+        <div class="time-slot" onclick="selectTime(this)">09.00</div>
+        <div class="time-slot full">10.00</div>
+        <div class="time-slot" onclick="selectTime(this)">11.00</div>
+        <div class="time-slot full">13.00</div>
+        <div class="time-slot" onclick="selectTime(this)">14.00</div>
+        <div class="time-slot" onclick="selectTime(this)">15.00</div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <h4><span class="badge-num">3</span> Jumlah Tiket</h4>
+      <div class="ticket-counter">
+        <button class="tc-btn" onclick="changeQty(-1)">&#8722;</button>
+        <div>
+          <div class="tc-num" id="qty-num">2</div>
+          <div class="tc-info">orang</div>
+        </div>
+        <button class="tc-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <h4><span class="badge-num">4</span> Ringkasan Pesanan</h4>
+      <div id="booking-summary-rows">
+        <div class="summary-empty">Belum ada destinasi dipilih</div>
+      </div>
+      <div class="summary-row" style="margin-top:4px">
+        <span>Biaya layanan</span><strong>Rp 2.000</strong>
+      </div>
+      <div class="summary-row">
+        <span>Total Pembayaran</span><strong id="total-price">Rp 2.000</strong>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPayment()">Lanjut Pembayaran</button>
+    <button class="btn-ghost" onclick="goToPage('page-wisata')">Ubah Destinasi</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: PAYMENT ===== -->
+<div class="page" id="page-payment">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-payment">
+        <div class="nav-avatar" id="nav-avatar-payment"></div>
+        <span id="nav-name-payment"></span>
+      </div>
+      <button class="btn-contact-nav" onclick="openContact()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Kontak
+      </button>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Pilih</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Booking</span></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-dot">3</div><span class="step-label">Bayar</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">4</div><span class="step-label">Tiket</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">5</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">6</div><span class="step-label">Validasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <div class="countdown-timer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="timer-text">
+        <h5>Selesaikan pembayaran dalam</h5>
+        <p id="countdown">14:59</p>
+      </div>
+    </div>
+
+    <div class="pay-summary-card">
+      <h4>Ringkasan Pesanan</h4>
+      <div id="payment-summary-rows"></div>
+      <div class="summary-row"><span>Biaya layanan</span><strong>Rp 2.000</strong></div>
+      <div class="summary-row"><span>Total</span><strong id="pay-total" style="color:var(--g1);font-size:16px">Rp 2.000</strong></div>
+    </div>
+
+    <p class="section-title">Pilih Metode Pembayaran</p>
+
+    <div class="payment-methods">
+      <div class="pay-group">
+        <div class="pay-group-header">
+          <div class="pay-icon" style="background:#fff3e0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          DOMPET DIGITAL
+        </div>
+        <div class="pay-options">
+          <div class="pay-option" onclick="selectPayment(this,'gopay')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:#00aed6;color:#fff">GP</div>
+              <div class="pay-opt-info"><h5>GoPay</h5><p>Saldo Rp 150.000</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+          <div class="pay-option" onclick="selectPayment(this,'ovo')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:#4c3494;color:#fff">OVO</div>
+              <div class="pay-opt-info"><h5>OVO</h5><p>Saldo Rp 75.000</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+          <div class="pay-option" onclick="selectPayment(this,'dana')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:#118ee9;color:#fff">DNA</div>
+              <div class="pay-opt-info"><h5>DANA</h5><p>Saldo Rp 200.000</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-group">
+        <div class="pay-group-header">
+          <div class="pay-icon" style="background:#e8f5e9">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          TRANSFER BANK / VA
+        </div>
+        <div class="pay-options">
+          <div class="pay-option" onclick="selectPayment(this,'bca-va')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:#0066ae;color:#fff">BCA</div>
+              <div class="pay-opt-info"><h5>BCA Virtual Account</h5><p>Transfer via ATM atau m-BCA</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+          <div class="pay-option" onclick="selectPayment(this,'bni-va')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:#f26522;color:#fff">BNI</div>
+              <div class="pay-opt-info"><h5>BNI Virtual Account</h5><p>Transfer via ATM atau BNI Mobile</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+          <div class="pay-option" onclick="selectPayment(this,'mandiri-va')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:#003d79;color:#fff">MDR</div>
+              <div class="pay-opt-info"><h5>Mandiri Virtual Account</h5><p>Transfer via ATM atau Livin</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-group">
+        <div class="pay-group-header">
+          <div class="pay-icon" style="background:#f3e5f5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7b1fa2" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg>
+          </div>
+          QRIS
+        </div>
+        <div class="pay-options">
+          <div class="pay-option" onclick="selectPayment(this,'qris')">
+            <div class="pay-opt-left">
+              <div class="pay-opt-logo" style="background:linear-gradient(135deg,#e91e63,#9c27b0);color:#fff">QR</div>
+              <div class="pay-opt-info"><h5>QRIS Scan</h5><p>Scan QR dari aplikasi apapun</p></div>
+            </div>
+            <div class="pay-radio"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="va-detail" id="va-detail">
+      <div class="va-bank-logo" id="va-bank-name">BCA Virtual Account</div>
+      <div class="va-number-wrap">
+        <span class="va-number" id="va-number">1234 5678 9012</span>
+        <button class="va-copy-btn" onclick="copyVA()">Salin</button>
+      </div>
+      <div class="va-steps">
+        <div class="va-step"><div class="va-step-num">1</div><span>Buka aplikasi atau ATM bank Anda</span></div>
+        <div class="va-step"><div class="va-step-num">2</div><span>Pilih menu Transfer / Virtual Account</span></div>
+        <div class="va-step"><div class="va-step-num">3</div><span>Masukkan nomor Virtual Account di atas</span></div>
+        <div class="va-step"><div class="va-step-num">4</div><span>Konfirmasi dan selesaikan pembayaran</span></div>
+      </div>
+    </div>
+
+    <div class="qris-display" id="qris-display">
+      <div class="qris-code-wrap">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <rect width="120" height="120" fill="white"/>
+          <g fill="#0d4a1f">
+            <rect x="10" y="10" width="35" height="35" rx="3"/>
+            <rect x="15" y="15" width="25" height="25" rx="1" fill="white"/>
+            <rect x="20" y="20" width="15" height="15" rx="1"/>
+            <rect x="75" y="10" width="35" height="35" rx="3"/>
+            <rect x="80" y="15" width="25" height="25" rx="1" fill="white"/>
+            <rect x="85" y="20" width="15" height="15" rx="1"/>
+            <rect x="10" y="75" width="35" height="35" rx="3"/>
+            <rect x="15" y="80" width="25" height="25" rx="1" fill="white"/>
+            <rect x="20" y="85" width="15" height="15" rx="1"/>
+            <rect x="55" y="10" width="5" height="5"/><rect x="63" y="10" width="5" height="5"/>
+            <rect x="55" y="18" width="5" height="5"/><rect x="63" y="18" width="5" height="5"/>
+            <rect x="55" y="55" width="5" height="5"/><rect x="63" y="55" width="5" height="5"/>
+            <rect x="71" y="55" width="5" height="5"/><rect x="79" y="55" width="5" height="5"/>
+            <rect x="55" y="63" width="5" height="5"/><rect x="71" y="63" width="5" height="5"/>
+            <rect x="87" y="55" width="5" height="5"/><rect x="95" y="55" width="5" height="5"/>
+            <rect x="103" y="55" width="5" height="5"/><rect x="87" y="63" width="5" height="5"/>
+            <rect x="55" y="71" width="5" height="5"/><rect x="63" y="71" width="5" height="5"/>
+            <rect x="79" y="71" width="5" height="5"/><rect x="95" y="71" width="5" height="5"/>
+            <rect x="55" y="79" width="5" height="5"/><rect x="71" y="79" width="5" height="5"/>
+            <rect x="87" y="79" width="5" height="5"/><rect x="55" y="87" width="5" height="5"/>
+            <rect x="63" y="87" width="5" height="5"/><rect x="79" y="87" width="5" height="5"/>
+            <rect x="95" y="87" width="5" height="5"/><rect x="55" y="95" width="5" height="5"/>
+            <rect x="71" y="95" width="5" height="5"/><rect x="87" y="95" width="5" height="5"/>
+            <rect x="103" y="95" width="5" height="5"/>
+          </g>
+        </svg>
+      </div>
+      <p style="font-size:13px;font-weight:700;color:var(--g1);margin-bottom:6px">Scan untuk Membayar</p>
+      <p class="qris-note">Scan menggunakan aplikasi e-wallet atau mobile banking apapun</p>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn-primary" onclick="goToPage('page-tiket')">Konfirmasi Pembayaran</button>
+      <button class="btn-ghost" onclick="goToPage('page-booking')">Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: TIKET ===== -->
+<div class="page" id="page-tiket">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-tiket">
+        <div class="nav-avatar" id="nav-avatar-tiket"></div>
+        <span id="nav-name-tiket"></span>
+      </div>
+      <button class="btn-contact-nav" onclick="openContact()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Kontak
+      </button>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Pilih</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Booking</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Bayar</span></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-dot">4</div><span class="step-label">Tiket</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">5</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">6</div><span class="step-label">Validasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <div class="ticket-paper">
+      <div class="ticket-header">
+        <div class="ticket-header-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/>
+            <path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+          </svg>
+        </div>
+        <div class="ticket-header-text">
+          <h3>Tiket Wisata Conggeang</h3>
+          <p id="ticket-date-display">— &bull; 07.00 WIB
+            <span class="pay-status-badge paid">&#10003; Lunas</span>
+          </p>
+        </div>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-detail"><span>Nama Pemesan</span><strong id="ticket-nama">—</strong></div>
+        <div class="ticket-detail"><span>No. Tiket</span><strong>NYC-2025-001</strong></div>
+        <div class="ticket-detail"><span>Tanggal</span><strong id="ticket-tanggal">—</strong></div>
+        <div class="ticket-detail"><span>Waktu Masuk</span><strong id="ticket-waktu">07.00 WIB</strong></div>
+        <div class="ticket-detail"><span>Jumlah</span><strong id="ticket-qty">2 Orang</strong></div>
+        <div class="ticket-detail"><span>Destinasi</span><strong id="ticket-destinasi">—</strong></div>
+        <div class="ticket-detail"><span>Total Bayar</span><strong id="ticket-total">—</strong></div>
+        <hr class="ticket-divider">
+        <div class="qr-area">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" fill="white" rx="4"/>
+            <g fill="#0d4a1f">
+              <rect x="8" y="8" width="28" height="28" rx="3"/>
+              <rect x="13" y="13" width="18" height="18" rx="1" fill="white"/>
+              <rect x="17" y="17" width="10" height="10" rx="1"/>
+              <rect x="64" y="8" width="28" height="28" rx="3"/>
+              <rect x="69" y="13" width="18" height="18" rx="1" fill="white"/>
+              <rect x="73" y="17" width="10" height="10" rx="1"/>
+              <rect x="8" y="64" width="28" height="28" rx="3"/>
+              <rect x="13" y="69" width="18" height="18" rx="1" fill="white"/>
+              <rect x="17" y="73" width="10" height="10" rx="1"/>
+              <rect x="44" y="8" width="4" height="4"/><rect x="50" y="8" width="4" height="4"/>
+              <rect x="44" y="14" width="4" height="4"/><rect x="50" y="14" width="4" height="4"/>
+              <rect x="44" y="44" width="4" height="4"/><rect x="50" y="44" width="4" height="4"/>
+              <rect x="56" y="44" width="4" height="4"/><rect x="62" y="44" width="4" height="4"/>
+              <rect x="44" y="50" width="4" height="4"/><rect x="56" y="50" width="4" height="4"/>
+              <rect x="68" y="44" width="4" height="4"/><rect x="74" y="44" width="4" height="4"/>
+              <rect x="80" y="44" width="4" height="4"/><rect x="68" y="50" width="4" height="4"/>
+              <rect x="44" y="56" width="4" height="4"/><rect x="50" y="56" width="4" height="4"/>
+              <rect x="62" y="56" width="4" height="4"/><rect x="74" y="56" width="4" height="4"/>
+              <rect x="44" y="62" width="4" height="4"/><rect x="56" y="62" width="4" height="4"/>
+              <rect x="68" y="62" width="4" height="4"/><rect x="44" y="68" width="4" height="4"/>
+              <rect x="50" y="68" width="4" height="4"/><rect x="62" y="68" width="4" height="4"/>
+              <rect x="74" y="68" width="4" height="4"/><rect x="44" y="74" width="4" height="4"/>
+              <rect x="56" y="74" width="4" height="4"/><rect x="68" y="74" width="4" height="4"/>
+              <rect x="80" y="74" width="4" height="4"/>
+            </g>
+          </svg>
+          <div class="ticket-code">NYC-2025-001</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage('page-navigasi')">Tampilkan Navigasi</button>
+    <button class="btn-ghost" onclick="downloadTicket()">Unduh Tiket (PDF)</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: NAVIGASI ===== -->
+<div class="page" id="page-navigasi">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-nav">
+        <div class="nav-avatar" id="nav-avatar-nav"></div>
+        <span id="nav-name-nav"></span>
+      </div>
+      <button class="btn-contact-nav" onclick="openContact()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Kontak
+      </button>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Pilih</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Booking</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Bayar</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Tiket</span></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-dot">5</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">6</div><span class="step-label">Validasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <a class="maps-banner" href="https://maps.google.com/?q=Curug+Ciputrawangi+Narimbang+Conggeang" target="_blank">
+      <div class="maps-banner-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      </div>
+      <div>
+        <strong style="display:block;margin-bottom:2px;color:#1a3c6e">Buka di Google Maps</strong>
+        Navigasi langsung ke destinasi wisata Anda
+      </div>
+    </a>
+
+    <div class="nav-card">
+      <p class="section-title" style="margin-bottom:8px">Rute ke Curug Ciputrawangi</p>
+      <p style="font-size:12px;color:var(--sub)">Dari pusat Kota Sumedang</p>
+      <div class="nav-info">
+        <div class="nav-chip"><div class="val">12 km</div><div class="lbl">Jarak</div></div>
+        <div class="nav-chip"><div class="val">25 mnt</div><div class="lbl">Estimasi</div></div>
+        <div class="nav-chip"><div class="val">Jalan Raya</div><div class="lbl">Jenis Rute</div></div>
+      </div>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-icon">1</div>
+          <p>Dari pusat Sumedang, ambil Jl. Mayor Abdurakhman ke arah utara menuju Conggeang</p>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">2</div>
+          <p>Lanjutkan di Jl. Raya Conggeang selama ± 8 km hingga Desa Narimbang</p>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">3</div>
+          <p>Ikuti papan petunjuk wisata Curug Ciputrawangi di persimpangan Desa Narimbang</p>
+        </div>
+        <div class="step-item">
+          <div class="step-icon">4</div>
+          <p>Parkir di area loket, lanjutkan trekking ringan ± 300 meter ke lokasi curug</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage('page-validasi')">Lanjut Validasi Tiket</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: VALIDASI ===== -->
+<div class="page" id="page-validasi">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-validasi">
+        <div class="nav-avatar" id="nav-avatar-validasi"></div>
+        <span id="nav-name-validasi"></span>
+      </div>
+      <button class="btn-contact-nav" onclick="openContact()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Kontak
+      </button>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Pilih</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Booking</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Bayar</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Tiket</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-dot">6</div><span class="step-label">Validasi</span></div>
+    <div class="step-line"></div>
+    <div class="step todo"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <div class="scan-area">
+      <p style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:14px">Scan QR Tiket di Pintu Masuk</p>
+      <div class="scan-frame">
+        <div class="scan-corner sc-tl"></div>
+        <div class="scan-corner sc-tr"></div>
+        <div class="scan-corner sc-bl"></div>
+        <div class="scan-corner sc-br"></div>
+        <div class="scan-line"></div>
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/>
+        </svg>
+      </div>
+      <div id="valid-result"></div>
+      <p style="font-size:12px;color:var(--sub);margin-bottom:8px">Atau masukkan kode tiket secara manual</p>
+      <div class="manual-input">
+        <input type="text" placeholder="NYC-2025-001" id="manual-code">
+        <button onclick="validateTicket()">Validasi</button>
+      </div>
+    </div>
+
+    <div class="booking-card" style="text-align:center">
+      <p style="font-size:12px;color:var(--sub);margin-bottom:10px">Tunjukkan QR code tiket Anda kepada petugas di pintu masuk untuk divalidasi</p>
+      <button class="btn-primary" onclick="simulateValidation()">Simulasi Validasi Berhasil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PULANG ===== -->
+<div class="page" id="page-pulang">
+  <div class="app-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2C12 2 5 7 5 13C5 16.866 8.134 20 12 20C15.866 20 19 16.866 19 13C19 7 12 2 12 2Z"/><path d="M12 7C12 7 9 10 9 13C9 14.657 10.343 16 12 16C13.657 16 15 14.657 15 13C15 10 12 7 12 7Z" fill="rgba(255,255,255,0.5)" stroke="none"/></svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand">Nyaba Conggeang</span>
+        <span class="subt">Smart Tourism</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user-pulang">
+        <div class="nav-avatar" id="nav-avatar-pulang"></div>
+        <span id="nav-name-pulang"></span>
+      </div>
+      <button class="btn-out" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Pilih</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Booking</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Bayar</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Tiket</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Navigasi</span></div>
+    <div class="step-line done"></div>
+    <div class="step done"><div class="step-dot">&#10003;</div><span class="step-label">Validasi</span></div>
+    <div class="step-line done"></div>
+    <div class="step active"><div class="step-dot">7</div><span class="step-label">Pulang</span></div>
+  </div>
+
+  <div class="page-body">
+    <div class="pulang-card">
+      <div class="finish-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 style="font-size:20px;font-weight:700;color:var(--txt);margin-bottom:6px">Perjalanan Selesai!</h3>
+      <p style="font-size:13px;color:var(--sub);margin-bottom:4px">Terima kasih telah mengunjungi Conggeang, <span id="pulang-nama" style="font-weight:600;color:var(--g1)"></span></p>
+      <p style="font-size:12px;color:var(--sub)" id="pulang-summary">—</p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
+
+      <p style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px">Bagaimana pengalaman Anda?</p>
+      <p style="font-size:12px;color:var(--sub);margin-bottom:2px">Berikan penilaian untuk kunjungan ini</p>
+      <div class="rating-stars" id="stars">
+        <span class="star" onclick="rateStar(1)">&#9733;</span>
+        <span class="star" onclick="rateStar(2)">&#9733;</span>
+        <span class="star" onclick="rateStar(3)">&#9733;</span>
+        <span class="star" onclick="rateStar(4)">&#9733;</span>
+        <span class="star" onclick="rateStar(5)">&#9733;</span>
+      </div>
+
+      <div class="field" style="text-align:left;margin-top:4px">
+        <label>Tuliskan ulasan Anda (opsional)</label>
+        <textarea style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;color:var(--txt);outline:none;resize:none;height:80px;font-family:'Plus Jakarta Sans',sans-serif;background:#fafafa" placeholder="Ceritakan pengalaman wisata Anda..."></textarea>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="submitRating()">Kirim Ulasan</button>
+    <button class="btn-ghost" onclick="resetAndGoWisata()">Pesan Wisata Lagi</button>
+  </div>
+</div>
+
+<!-- ===== CONTACT PANEL ===== -->
+<div class="contact-overlay" id="contact-overlay" onclick="closeContact(event)">
+  <div class="contact-panel">
+    <div class="contact-panel-header">
+      <h3>Hubungi Kami</h3>
+      <button class="contact-close" onclick="closeContact()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="contact-options">
+      <a class="contact-btn" href="https://wa.me/6285133446610" target="_blank">
+        <div class="contact-btn-icon" style="background:#25d366">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-btn-text">
+          <h5>WhatsApp</h5>
+          <p>085133446610 &bull; Jam 07.00 – 17.00</p>
+        </div>
+      </a>
+      <a class="contact-btn" href="tel:+6285133446610">
+        <div class="contact-btn-icon" style="background:#1a7a35">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-btn-text">
+          <h5>Telepon</h5>
+          <p>085133446610 &bull; Senin–Jumat</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// STATE
+// ==========================================
+let currentUser = '';
+let selectedWisata = [];
+let qty = 2;
+let selectedDate = null;
+let selectedTime = '07.00';
+let calYear, calMonth;
+
+// ==========================================
+// AUTH
+function doForgotPassword() {
+  const email = document.getElementById('forgot-email').value.trim();
+  const errEl = document.getElementById('err-forgot-email');
+  const emailInput = document.getElementById('forgot-email');
+  const successEl = document.getElementById('forgot-success');
+
+  emailInput.classList.remove('invalid');
+  errEl.style.display = 'none';
+  successEl.style.display = 'none';
+
+  if (!email) {
+    emailInput.classList.add('invalid');
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Simulasi pengiriman
+  successEl.style.display = 'block';
+  emailInput.value = '';
+}
+
+function doLogin() {
+  const name = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const pass = document.getElementById('inp-pass').value.trim();
+  let valid = true;
+
+  // reset
+  ['inp-name','inp-email','inp-pass'].forEach(id => {
+    document.getElementById(id).classList.remove('invalid');
+  });
+  ['err-name','err-email','err-pass'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+
+  if (!name) {
+    document.getElementById('inp-name').classList.add('invalid');
+    document.getElementById('err-name').style.display = 'block';
+    valid = false;
+  }
+  if (!email) {
+    document.getElementById('inp-email').classList.add('invalid');
+    document.getElementById('err-email').style.display = 'block';
+    valid = false;
+  }
+  if (!pass) {
+    document.getElementById('inp-pass').classList.add('invalid');
+    document.getElementById('err-pass').style.display = 'block';
+    valid = false;
+  }
+  if (!valid) return;
+
+  currentUser = name;
+  updateAllNavUsers();
+  goToPage('page-wisata');
+}
+
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  currentUser = name || 'Wisatawan';
+  updateAllNavUsers();
+  goToPage('page-wisata');
+}
+
+function doLogout() {
+  currentUser = '';
+  // reset semua state
+  document.querySelectorAll('.wisata-card').forEach(c => c.classList.remove('selected'));
+  selectedWisata = [];
+  selectedDate = null;
+  qty = 2;
+  document.getElementById('qty-num').textContent = '2';
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-email').value = '';
+  document.getElementById('inp-pass').value = '';
+  goToPage('page-login');
+}
+
+function getInitials(name) {
+  if (!name) return '?';
+  const parts = name.trim().split(' ').filter(Boolean);
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return (parts[0].charAt(0) + parts[parts.length-1].charAt(0)).toUpperCase();
+}
+
+function updateAllNavUsers() {
+  const pages = ['wisata','booking','payment','tiket','nav','validasi','pulang'];
+  const firstName = currentUser ? currentUser.split(' ')[0] : 'Wisatawan';
+  const initials = getInitials(currentUser || 'Wisatawan');
+  pages.forEach(p => {
+    const nameEl = document.getElementById('nav-name-' + p);
+    const avatarEl = document.getElementById('nav-avatar-' + p);
+    if (nameEl) nameEl.textContent = 'Halo, ' + firstName;
+    if (avatarEl) avatarEl.textContent = initials;
+  });
+}
+
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
+function goToPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ==========================================
+// WISATA SELECTION (max 1)
+// ==========================================
+function toggleWisata(el) {
+  const isSelected = el.classList.contains('selected');
+  // Hapus semua seleksi sebelumnya
+  document.querySelectorAll('.wisata-card').forEach(c => c.classList.remove('selected'));
+  // Jika belum dipilih, pilih card ini; jika sudah dipilih, biarkan ter-deselect
+  if (!isSelected) {
+    el.classList.add('selected');
+  }
+}
+
+function getSelectedWisata() {
+  const cards = document.querySelectorAll('#page-wisata .wisata-card.selected');
+  const result = [];
+  cards.forEach(card => {
+    result.push({ name: card.dataset.name, price: parseInt(card.dataset.price) });
+  });
+  return result;
+}
+
+function goToBooking() {
+  selectedWisata = getSelectedWisata();
+  if (!selectedWisata.length) {
+    alert('Pilih minimal satu destinasi wisata terlebih dahulu.');
+    return;
+  }
+  updateBookingSummary();
+  goToPage('page-booking');
+}
+
+// ==========================================
+// CALENDAR
+// ==========================================
+const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DAYS_ID = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const DAYNAMES_FULL = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+function initCalendar() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCalendar();
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0)  { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent = MONTHS_ID[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  DAYS_ID.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-day-name';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement('div');
+    const thisDate = new Date(calYear, calMonth, d);
+    thisDate.setHours(0, 0, 0, 0);
+    let cls = 'cal-day';
+    if (thisDate < today) cls += ' past';
+    else if (thisDate.getTime() === today.getTime()) cls += ' today';
+    if (selectedDate && thisDate.getTime() === selectedDate.getTime()) cls += ' selected';
+    el.className = cls;
+    el.textContent = d;
+    if (!el.classList.contains('past')) {
+      el.onclick = () => { selectedDate = thisDate; renderCalendar(); updateBookingSummary(); };
+    }
+    grid.appendChild(el);
+  }
+  updateCalLabel();
+}
+
+function updateCalLabel() {
+  const lbl = document.getElementById('cal-selected-label');
+  if (!selectedDate) {
+    lbl.innerHTML = 'Belum ada tanggal dipilih';
+  } else {
+    lbl.innerHTML = 'Terpilih: <strong>' + DAYNAMES_FULL[selectedDate.getDay()] + ', ' + selectedDate.getDate() + ' ' + MONTHS_ID[selectedDate.getMonth()] + ' ' + selectedDate.getFullYear() + '</strong>';
+  }
+}
+
+function formatDateLong(d) {
+  if (!d) return '—';
+  return DAYNAMES_FULL[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_ID[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+// ==========================================
+// BOOKING SUMMARY
+// ==========================================
+function formatRp(n) {
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+function updateBookingSummary() {
+  const container = document.getElementById('booking-summary-rows');
+  if (!selectedWisata.length) {
+    container.innerHTML = '<div class="summary-empty">Belum ada destinasi dipilih</div>';
+    document.getElementById('total-price').textContent = formatRp(2000);
+    return;
+  }
+  let html = '';
+  let subtotal = 0;
+  selectedWisata.forEach(w => {
+    const lineTotal = w.price * qty;
+    subtotal += lineTotal;
+    html += '<div class="summary-row"><span>' + w.name + '</span><strong>' + formatRp(w.price) + ' &times; ' + qty + '</strong></div>';
+  });
+  container.innerHTML = html;
+  document.getElementById('total-price').textContent = formatRp(subtotal + 2000);
+}
+
+function goToPayment() {
+  selectedWisata = getSelectedWisata();
+  if (!selectedWisata.length) { alert('Pilih minimal satu destinasi wisata.'); return; }
+  if (!selectedDate) { alert('Pilih tanggal kunjungan terlebih dahulu.'); return; }
+
+  // Hitung total
+  let subtotal = 0;
+  selectedWisata.forEach(w => subtotal += w.price * qty);
+  const total = subtotal + 2000;
+
+  // Update payment page summary
+  let html = '';
+  selectedWisata.forEach(w => {
+    html += '<div class="summary-row"><span>' + w.name + ' &times; ' + qty + '</span><strong>' + formatRp(w.price * qty) + '</strong></div>';
+  });
+  document.getElementById('payment-summary-rows').innerHTML = html || '<div class="summary-row"><span>—</span><strong>Rp 0</strong></div>';
+  document.getElementById('pay-total').textContent = formatRp(total);
+
+  // Ambil waktu yang dipilih
+  const selTimeEl = document.querySelector('.time-slot.sel');
+  selectedTime = selTimeEl ? selTimeEl.textContent.trim() : '07.00';
+
+  // Update ticket page
+  const dateStr = formatDateLong(selectedDate);
+  const destNames = selectedWisata.map(w => w.name).join(', ') || '—';
+
+  document.getElementById('ticket-date-display').innerHTML = dateStr + ' &bull; ' + selectedTime + ' WIB <span class="pay-status-badge paid">&#10003; Lunas</span>';
+  document.getElementById('ticket-nama').textContent = currentUser || 'Wisatawan';
+  document.getElementById('ticket-tanggal').textContent = dateStr;
+  document.getElementById('ticket-waktu').textContent = selectedTime + ' WIB';
+  document.getElementById('ticket-qty').textContent = qty + ' Orang';
+  document.getElementById('ticket-destinasi').textContent = destNames;
+  document.getElementById('ticket-total').textContent = formatRp(total);
+
+  // Pulang page
+  document.getElementById('pulang-nama').textContent = currentUser ? currentUser.split(' ')[0] : '';
+  document.getElementById('pulang-summary').textContent = dateStr + ' \u2022 ' + destNames;
+
+  goToPage('page-payment');
+}
+
+// ==========================================
+// TIME SLOT
+// ==========================================
+function selectTime(el) {
+  if (el.classList.contains('full')) return;
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedTime = el.textContent.trim();
+}
+
+// ==========================================
+// TICKET QTY
+// ==========================================
+function changeQty(d) {
+  qty = Math.max(1, Math.min(20, qty + d));
+  document.getElementById('qty-num').textContent = qty;
+  updateBookingSummary();
+}
+
+// ==========================================
+// PAYMENT
+// ==========================================
+function selectPayment(el, type) {
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const vaDetail = document.getElementById('va-detail');
+  const qrisDisplay = document.getElementById('qris-display');
+  vaDetail.classList.remove('show');
+  qrisDisplay.classList.remove('show');
+  if (type.includes('va')) {
+    const bankNames = { 'bca-va': 'BCA Virtual Account', 'bni-va': 'BNI Virtual Account', 'mandiri-va': 'Mandiri Virtual Account' };
+    const vaNumbers = { 'bca-va': '8808 1234 5678 9012', 'bni-va': '9892 8765 4321 0987', 'mandiri-va': '8888 4321 9876 5432' };
+    document.getElementById('va-bank-name').textContent = bankNames[type];
+    document.getElementById('va-number').textContent = vaNumbers[type];
+    vaDetail.classList.add('show');
+  } else if (type === 'qris') {
+    qrisDisplay.classList.add('show');
+  }
+}
+
+function copyVA() {
+  const num = document.getElementById('va-number').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(num.replace(/\s/g, ''));
+  const btn = event.target;
+  btn.textContent = 'Tersalin!';
+  setTimeout(() => btn.textContent = 'Salin', 2000);
+}
+
+// ==========================================
+// COUNTDOWN
+// ==========================================
+let countdownSecs = 14 * 60 + 59;
+const countdownEl = document.getElementById('countdown');
+setInterval(() => {
+  if (countdownSecs > 0) {
+    countdownSecs--;
+    const m = Math.floor(countdownSecs / 60);
+    const s = countdownSecs % 60;
+    countdownEl.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+}, 1000);
+
+// ==========================================
+// VALIDATION
+// ==========================================
+function validateTicket() {
+  const code = document.getElementById('manual-code').value.trim();
+  const res = document.getElementById('valid-result');
+  if (code.toUpperCase() === 'NYC-2025-001' || code.length > 5) {
+    res.innerHTML = '<div class="valid-badge success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Tiket Valid</div>';
+    setTimeout(() => goToPage('page-pulang'), 1200);
+  } else {
+    res.innerHTML = '<div class="valid-badge error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Kode tidak ditemukan</div>';
+  }
+}
+
+function simulateValidation() {
+  const res = document.getElementById('valid-result');
+  res.innerHTML = '<div class="valid-badge success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Tiket Valid &bull; ' + qty + ' Orang</div>';
+  setTimeout(() => goToPage('page-pulang'), 1400);
+}
+
+// ==========================================
+// RATING & MISC
+// ==========================================
+function rateStar(n) {
+  document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('lit', i < n));
+}
+
+function submitRating() {
+  alert('Ulasan berhasil dikirim. Terima kasih, ' + (currentUser ? currentUser.split(' ')[0] : 'Wisatawan') + '!');
+  resetAndGoWisata();
+}
+
+function resetAndGoWisata() {
+  document.querySelectorAll('.wisata-card').forEach(c => c.classList.remove('selected'));
+  selectedWisata = [];
+  selectedDate = null;
+  qty = 2;
+  document.getElementById('qty-num').textContent = '2';
+  document.getElementById('valid-result').innerHTML = '';
+  document.getElementById('manual-code').value = '';
+  document.querySelectorAll('.star').forEach(s => s.classList.remove('lit'));
+  updateCalLabel();
+  goToPage('page-wisata');
+}
+
+function downloadTicket() {
+  alert('Fitur unduh tiket akan segera tersedia.');
+}
+
+// ==========================================
+// CONTACT PANEL
+// ==========================================
+function openContact() {
+  document.getElementById('contact-overlay').classList.add('show');
+}
+function closeContact(e) {
+  if (!e || e.target === document.getElementById('contact-overlay'))
+    document.getElementById('contact-overlay').classList.remove('show');
+}
+
+// ==========================================
+// INIT
+// ==========================================
+initCalendar();
+updateAllNavUsers();
+</script>
+</body>
+</html>
